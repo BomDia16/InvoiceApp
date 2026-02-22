@@ -16,6 +16,9 @@ namespace InvoiceApp.Pages.Invoices
             this.context = context;
         }
 
+        [TempData]
+        public string successMessage { get; set; }
+
         public void OnGet()
         {
             invoiceList = context.Invoices.OrderByDescending(i => i.Id).ToList();
